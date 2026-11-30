@@ -9,7 +9,7 @@ section: workflow
 section_title: Developer Workflow Integration
 lesson_number: 16
 lesson_total: 16
-video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=6a4c4e40-a470-453e-add2-1e97a18b7bba&embed=%7B%22ust%22%3Atrue%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
+video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=6a4c4e40-a470-453e-add2-1e97a18b7bba&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
 video_link: "https://mn365.sharepoint.com/:v:/s/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/IQBATkxqcKQ-Ra3SHpehi3u6AZy5A0zi3mzIinId6GZ7R9M?e=ECavvD"
 video_duration: 8 minutes
 deck: Accessibility in Code Review.pptx
