@@ -9,6 +9,9 @@ section: language-specific
 section_title: Language-Specific Accessibility Integration
 lesson_number: 12
 lesson_total: 16
+video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=15c7612e-c43f-4b2b-8047-566a2063a4be&embed=%7B%22ust%22%3Atrue%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
+video_link: "https://mn365.sharepoint.com/:v:/s/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/IQAuYccVP8QrS4BHVmogY6S-AWBIcDSr6QGHhy9OiN-BsmQ?e=E6XIVl"
+video_duration: 8 minutes
 deck: Java Accessibility Integration.pptx
 prev_slug: csharp-accessibility-integration
 prev_title: C# Accessibility Integration
