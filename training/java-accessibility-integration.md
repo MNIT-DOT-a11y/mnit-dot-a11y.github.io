@@ -11,18 +11,24 @@ lesson_number: 12
 lesson_total: 16
 video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=15c7612e-c43f-4b2b-8047-566a2063a4be&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
 video_link: "https://mn365.sharepoint.com/:v:/s/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/IQAuYccVP8QrS4BHVmogY6S-AWBIcDSr6QGHhy9OiN-BsmQ?e=E6XIVl"
-video_duration: 8 minutes
+video_duration: 9 minutes
 deck: Java Accessibility Integration.pptx
 prev_slug: csharp-accessibility-integration
 prev_title: C# Accessibility Integration
 next_section: patterns
 next_section_title: Technology-Agnostic Accessibility Patterns
+resources:
+- title: Form component guide
+  url: /components/form.html
+- title: Forms and input fields
+  url: /how-to-test/form/
 objectives:
 - 'Add accessibility metadata to Java models and DTOs'
 - 'Write clear Bean Validation messages for required fields'
 - 'Localize alt text, labels, and error messages with `MessageSource`'
 - 'Return error states that map to `aria-invalid` and `aria-describedby`'
 - 'Handle validation exceptions with user-friendly, field-level responses'
+- 'Relate service-level accessibility to WCAG 3.3.1, 3.3.2, 3.3.3, and 4.1.2'
 slides:
 - type: title
   title: Java Accessibility Integration
@@ -107,9 +113,9 @@ slides:
   groups:
   - header: Checklist
     items:
-    - Does the DTO include alt text and accessible names?
-    - Are error messages descriptive, with instructions included?
-    - Are error states represented, localized strings used, and do exceptions return meaningful messages?
+    - The DTO includes alt text and accessible names
+    - Error messages are descriptive, with instructions included
+    - Error states are represented, localized strings are used, and exceptions return meaningful messages
 - type: list
   title: Recap
   header: Java Accessibility Integration Review
@@ -125,7 +131,6 @@ slides:
   - Accessibility is not only a front-end responsibility. It starts with your service layer
   - Treat accessibility metadata as a first-class citizen in every DTO and API response
   - Exception handling is part of accessibility too, because generic errors leave users stuck
-  - This wraps our language-specific accessibility integration training
 - type: resources
   title: Resources
   header: Where to Learn More

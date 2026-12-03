@@ -11,16 +11,22 @@ lesson_number: 16
 lesson_total: 16
 video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=6a4c4e40-a470-453e-add2-1e97a18b7bba&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
 video_link: "https://mn365.sharepoint.com/:v:/s/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/IQBATkxqcKQ-Ra3SHpehi3u6AZy5A0zi3mzIinId6GZ7R9M?e=ECavvD"
-video_duration: 8 minutes
+video_duration: 9 minutes
 deck: Accessibility in Code Review.pptx
 prev_slug: accessibility-in-sdlc
 prev_title: Accessibility in SDLC
+resources:
+- title: Developer Guides
+  url: /developer-guides.html
+- title: UI Components
+  url: /components/intro.html
 objectives:
 - 'Run a consistent accessibility check on every pull request'
 - 'Verify structure, labels, keyboard access, focus, ARIA, and contrast in code'
 - 'Test buttons, forms, dropdowns, and modals during review'
 - 'Recognize the accessibility issues that appear most often in PRs'
 - 'Ask for the right fixes, from `label for` to modal focus management'
+- 'Tie review checks to WCAG 1.3.1, 2.1.1, 2.1.2, 2.4.3, 2.4.7, 1.4.1, 1.4.3, 1.4.11, and 4.1.2'
 slides:
 - type: title
   title: Accessibility in Code Review
@@ -129,7 +135,6 @@ slides:
   - Reviewers who know what to look for prevent issues before they reach QA
   - A short set of consistent checks catches most common accessibility defects
   - Skip links, modal focus management, and label association are the fixes reviewers ask for most
-  - 'Up next: Accessible Component Patterns'
 - type: resources
   title: Resources
   header: Where to Learn More

@@ -17,12 +17,18 @@ prev_slug: nvda-basics
 prev_title: NVDA Basics
 next_slug: java-accessibility-integration
 next_title: Java Accessibility Integration
+resources:
+- title: Form component guide
+  url: /components/form.html
+- title: Forms and input fields
+  url: /how-to-test/form/
 objectives:
 - 'Add alt text, labels, instructions, and error messages to DTOs'
 - 'Write validation messages that tell users what went wrong and how to fix it'
 - 'Name accessibility properties clearly and consistently'
 - 'Localize accessibility metadata'
 - 'Return explicit error states the UI can map to ARIA attributes'
+- 'Relate API-level accessibility to WCAG 3.3.1, 3.3.2, 3.3.3, and 4.1.2'
 slides:
 - type: title
   title: C# Accessibility Integration
@@ -106,9 +112,9 @@ slides:
   groups:
   - header: Checklist
     items:
-    - Does the DTO include alt text and accessible names?
-    - Are error messages descriptive, with instructions included?
-    - Are error states represented, and are localized strings used?
+    - The DTO includes alt text and accessible names
+    - Error messages are descriptive, with instructions included
+    - Error states are represented, and localized strings are used
 - type: list
   title: Recap
   header: C# Accessibility Integration Review
@@ -125,7 +131,6 @@ slides:
   - Accessibility is not only a front-end responsibility. It starts with your API contract
   - Treat accessibility metadata as a first-class citizen in every DTO
   - Consistent, localized naming keeps accessibility maintainable across the codebase
-  - 'Up next: Angular Accessibility Integration'
 - type: resources
   title: Resources
   header: Where to Learn More

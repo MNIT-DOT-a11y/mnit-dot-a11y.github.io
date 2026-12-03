@@ -9,6 +9,7 @@ layout: base
     slug, section, section_title, lesson_number, lesson_total
     objectives - list rendered under "You'll learn to"
     deck - .pptx filename in /assets/training/decks/
+    resources - optional list of title/url pairs shown under the slide deck
     prev_slug/prev_title, next_slug/next_title - pager within a section
     next_section/next_section_title - pager at the end of a section
 
@@ -56,6 +57,9 @@ layout: base
           <li><a href="#objectives">You&rsquo;ll learn to</a></li>
           <li><a href="#video">Watch the video</a></li>
           <li><a href="#slides">Download/view slides</a></li>
+          {%- if page.resources %}
+          <li><a href="#resources">{% if page.resources.size == 1 %}Resource{% else %}Resources{% endif %}</a></li>
+          {%- endif %}
           <li><a href="#knowledge-check">Knowledge check</a></li>
         </ul>
       </nav>
@@ -127,6 +131,19 @@ layout: base
           </a>
         </p>
       </section>
+
+      {%- comment -%} ===================== RESOURCES ===================== {%- endcomment -%}
+      {%- if page.resources -%}
+      <section id="resources" class="training-about" aria-labelledby="resources-heading">
+        <h2 id="resources-heading">{% if page.resources.size == 1 %}Resource{% else %}Resources{% endif %}</h2>
+        <p>Learn more about the topics in this lesson on the MNIT-DOT accessibility site.</p>
+        <ul>
+          {%- for resource in page.resources -%}
+          <li><a href="{{ site.baseurl }}{{ resource.url }}">{{ resource.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </section>
+      {%- endif -%}
 
       {%- comment -%} ===================== KNOWLEDGE CHECK ===================== {%- endcomment -%}
       {%- assign quiz = site.data.training_quiz[page.slug] -%}

@@ -11,18 +11,22 @@ lesson_number: 13
 lesson_total: 16
 video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=4f788048-8a36-4bd8-8611-dd7f8e6e78a4&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
 video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Accessible-Component-Patterns-lesson-video.mp4?d=w4f7880488a364bd88611dd7f8e6e78a4&csf=1&web=1&e=gs7sxW"
-video_duration: 7 minutes
+video_duration: 8 minutes
 deck: Accessible Component Patterns.pptx
 prev_slug: java-accessibility-integration
 prev_title: Java Accessibility Integration
 next_slug: error-messaging-and-focus-patterns
 next_title: Error Messaging & Focus Interaction Patterns
+resources:
+- title: UI Components
+  url: /components/intro.html
 objectives:
 - 'Apply the five core principles to any UI component'
 - 'State the required behaviors for buttons, links, modals, tabs, accordions, and menus'
 - 'Recognize when a component is missing a role, name, or state announcement'
 - 'Test a component against the shared checklist'
 - 'See how these patterns feed the future Accessibility Pattern Playbook'
+- 'Connect component patterns to WCAG 2.1.1, 2.1.2, 2.4.7, 4.1.2, and 3.3.1'
 slides:
 - type: title
   title: Accessible Component Patterns
@@ -59,7 +63,7 @@ slides:
     - Meaningful announcements for screen readers
   - header: Supports Several WCAG Criteria
     items:
-    - Keyboard (2.1.x)
+    - Keyboard (2.1.1 and 2.1.2)
     - Focus Visible (2.4.7)
     - Name, Role, Value (4.1.2)
     - Error Identification (3.3.1)
@@ -95,9 +99,9 @@ slides:
   groups:
   - header: Checklist
     items:
-    - Does the component have an accessible name and expose the correct role?
-    - Does it support keyboard interaction, with focus that's visible and predictable?
-    - Are state changes announced, and does it behave consistently across pages?
+    - The component has an accessible name and exposes the correct role
+    - It supports keyboard interaction, with focus that is visible and predictable
+    - State changes are announced, and it behaves consistently across pages
 - type: list
   title: Recap
   header: Component Patterns Review
@@ -113,13 +117,12 @@ slides:
   - These patterns form the backbone of the future Accessibility Pattern Playbook
   - Consistent components make accessibility predictable and easier to test
   - When in doubt, check the component against all five core principles
-  - 'Up next: Error Messaging & Focus Interaction Patterns'
 - type: resources
   title: Resources
   header: Where to Learn More
   url: https://mnit-dot-a11y.github.io/components/intro.html
 ---
 
-Shared component patterns make accessibility predictable, testable, and easier to maintain across every stack we support: Angular, C#, Java, and beyond. When every button, modal, or tab behaves the same way, users know what to expect and QA knows what to check.
+Shared component patterns make accessibility predictable, testable, and easier to maintain across every stack we support. When every button, modal, or tab behaves the same way, users know what to expect, and QA knows what to check.
 
 This lesson lays out the five principles every accessible component shares (accessible name, correct role, keyboard operability, visible focus, and state announcements) and applies them to the most common component types: buttons, links, modals, tabs, accordions, and menus. It ends with a short checklist for testing any component before it reaches QA.

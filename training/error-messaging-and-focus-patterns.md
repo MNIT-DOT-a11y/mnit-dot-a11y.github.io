@@ -11,18 +11,25 @@ lesson_number: 14
 lesson_total: 16
 video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=85a025b3-f41f-4eb6-85da-355503231c72&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
 video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Error-Messaging-and-Focus-Interaction-Patterns-lesson-video.mp4?d=w85a025b3f41f4eb685da355503231c72&csf=1&web=1&e=Kz7OEy"
-video_duration: 8 minutes
+video_duration: 9 minutes
 deck: Error Messaging and Focus Interaction Patterns.pptx
 prev_slug: accessible-component-patterns
 prev_title: Accessible Component Patterns
 next_section: workflow
 next_section_title: Developer Workflow Integration
+resources:
+- title: Keyboard and Focus
+  url: /how-to-test/keyboard-focus/
+- title: Forms and input fields
+  url: /how-to-test/form/
+- title: UI Components
+  url: /components/intro.html
 objectives:
 - 'Build error messages that are descriptive, associated, and announced'
 - 'Distinguish a correct error pattern from a color-only one'
 - 'Manage focus for modals: move in, trap, close on Escape, return to the trigger'
 - 'Apply arrow-key navigation and roving tabindex to composite widgets'
-- 'Test error and focus patterns against WCAG 3.3.1, 3.3.3, 2.4.7, and 2.1.x'
+- 'Test error and focus patterns against WCAG 3.3.1, 3.3.3, 2.4.7, 2.1.1, and 2.1.2'
 slides:
 - type: title
   title: Error Messaging & Focus Interaction Patterns
@@ -47,7 +54,7 @@ slides:
     desc: Error messages should explain how to fix the problem.
   - term: Focus Visible (2.4.7)
     desc: A visible focus indicator must always be present.
-  - term: Keyboard (2.1.x)
+  - term: Keyboard (2.1.1) and No Keyboard Trap (2.1.2)
     desc: Every component must support Space, Enter, and Arrow key interaction.
 - type: body
   title: Why Error Messaging & Focus Interaction Matter
@@ -98,8 +105,8 @@ slides:
   groups:
   - header: Checklist
     items:
-    - Are errors descriptive, associated, and announced?
-    - Is focus visible and predictable, and does it trap correctly in modals?
+    - Errors are descriptive, associated with their fields, and announced
+    - Focus is visible and predictable, and it is trapped correctly in modals
     - Do components support keyboard interaction, and are state changes announced?
 - type: list
   title: Recap
@@ -116,7 +123,6 @@ slides:
   - Consistent error and focus patterns reduce user confusion across every application
   - A modal isn't accessible until focus traps, returns to the trigger, and Escape closes it
   - Every pattern here maps directly to a specific WCAG success criterion
-  - 'Up next: Accessibility in SDLC'
 - type: resources
   title: Resources
   header: Where to Learn More
