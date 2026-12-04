@@ -9,8 +9,8 @@ section: language-specific
 section_title: Language-Specific Accessibility Integration
 lesson_number: 11
 lesson_total: 16
-video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=20d795bf-3158-4f6a-936f-b1e90eb931c5&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
-video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/CSharp-Accessibility-Integration-lesson-video.mp4?d=w20d795bf31584f6a936fb1e90eb931c5&csf=1&web=1&e=vOJ2OB"
+video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=7f565104-bd53-46b6-a46b-3b13f12647af&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
+video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/CSharp-Accessibility-Integration-lesson-video_2.mp4?d=w7f565104bd5346b6a46b3b13f12647af&csf=1&web=1"
 video_duration: 8 minutes
 deck: C# Accessibility Integration.pptx
 prev_slug: nvda-basics

@@ -9,8 +9,8 @@ section: patterns
 section_title: Technology-Agnostic Accessibility Patterns
 lesson_number: 13
 lesson_total: 16
-video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=4f788048-8a36-4bd8-8611-dd7f8e6e78a4&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
-video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Accessible-Component-Patterns-lesson-video.mp4?d=w4f7880488a364bd88611dd7f8e6e78a4&csf=1&web=1&e=gs7sxW"
+video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=68c2b11d-5305-48bd-98f3-b20755e98a6f&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
+video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Accessible-Component-Patterns-lesson-video_2.mp4?d=w68c2b11d530548bd98f3b20755e98a6f&csf=1&web=1"
 video_duration: 8 minutes
 deck: Accessible Component Patterns.pptx
 prev_slug: java-accessibility-integration
