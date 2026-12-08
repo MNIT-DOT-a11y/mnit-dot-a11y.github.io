@@ -2,33 +2,32 @@
 layout: training-lesson
 title: Java Accessibility Integration
 seoTitle: Java Accessibility Integration - Accessibility training
-description: Embed accessibility metadata, Bean Validation messages, localization, and accessible exception handling in your Java services.
+description: Test accessibility automatically in a Java project with Selenium and axe-core, and read the results by impact.
 permalink: /training/java-accessibility-integration/
 slug: java-accessibility-integration
 section: language-specific
 section_title: Language-Specific Accessibility Integration
 lesson_number: 12
 lesson_total: 16
-video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=8510ef48-aa9f-4cbd-9ae4-9b1554ddebf4&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
-video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Java-Accessibility-Integration-lesson-video_1.mp4?d=w8510ef48aa9f4cbd9ae49b1554ddebf4&csf=1&web=1"
-video_duration: 9 minutes
+video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=1803358c-fd45-42c4-bb83-86789085df8c&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
+video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Java-Accessibility-Integration-lesson-video_4.mp4?d=w1803358cfd4542c4bb8386789085df8c&csf=1&web=1"
+video_duration: 6 minutes
 deck: Java Accessibility Integration.pptx
 prev_slug: csharp-accessibility-integration
 prev_title: C# Accessibility Integration
 next_section: patterns
 next_section_title: Technology-Agnostic Accessibility Patterns
 resources:
-- title: Form component guide
-  url: /components/form.html
-- title: Forms and input fields
-  url: /how-to-test/form/
+- title: Java axe-core setup guide
+  url: /java-axe-core/setup.html
+- title: CI/CD Implementation Guides
+  url: /ci-cd/setup-ci-cd.html
 objectives:
-- 'Add accessibility metadata to Java models and DTOs'
-- 'Write clear Bean Validation messages for required fields'
-- 'Localize alt text, labels, and error messages with `MessageSource`'
-- 'Return error states that map to `aria-invalid` and `aria-describedby`'
-- 'Handle validation exceptions with user-friendly, field-level responses'
-- 'Relate service-level accessibility to WCAG 3.3.1, 3.3.2, 3.3.3, and 4.1.2'
+- Explain what Selenium and axe-core each do
+- Check attributes with getAttribute, getProperty, and getText
+- Read violations, passes, and incomplete results
+- Fix issues in order of impact
+- Organize tests with the Page Object Model
 slides:
 - type: title
   title: Java Accessibility Integration
@@ -39,104 +38,94 @@ slides:
   title: Agenda
   header: Java Accessibility Integration
   items:
-  - Why Java accessibility matters
-  - Accessibility metadata in Java models and DTOs
-  - Accessible validation and error messaging
-  - Consistent naming and localization
-  - API contracts as accessibility contracts
-  - Error states, ARIA support, and exception handling
-- type: definitions
-  title: WCAG Criteria Java Integration Supports
+  - What Selenium is
+  - What axe-core is
+  - Checking attributes with Selenium
+  - Understanding scan results
+  - Organizing your tests
+  - Three code examples
+  - Developer checklist
+- type: list
+  title: What Is Selenium?
+  header: What Is Selenium?
   items:
-  - term: Labels (3.3.2)
-    desc: Every field needs a clear, descriptive label from the service layer.
-  - term: Error Identification (3.3.1)
-    desc: Validation errors must be specific and text-based.
-  - term: Error Suggestions (3.3.3)
-    desc: Error messages should explain how to fix the problem.
-  - term: Name, Role, Value (4.1.2)
-    desc: API responses must carry the metadata the UI needs to expose these.
-- type: body
-  title: Why Java Accessibility Matters
-  groups:
-  - header: Accessibility Isn't Just Front-End
-    items:
-    - 'Failures often start in Java services: missing alt text, unclear validation, error states left out of responses'
-    - Missing accessibility metadata, no localization support, and exceptions that return generic messages
-    - When developers integrate accessibility into Java, the UI receives complete, meaningful, testable data
-- type: body
-  title: Accessibility Metadata in Models and DTOs
-  groups:
-  - header: What Every DTO Needs
-    items:
-    - Alt text for images and accessible names for controls
-    - ARIA-related metadata, descriptive labels, error messages, and instructions
-  - header: Example
-    items:
-    - A ProductDto needs an imageAltText field alongside name and imageUrl. Without it, the UI can't describe the image to screen reader users
-- type: body
-  title: Accessible Validation and Error Messaging
-  groups:
-  - header: Bean Validation with Real Messages
-    items:
-    - Use @NotBlank(message = "...") with clear, descriptive text such as “Display name is required,” not a generic message
-    - Alt text fields need their own required-field validation too
-    - Clear error messages help users understand what went wrong and how to fix it
-- type: body
-  title: Consistent Naming and Localization
-  groups:
-  - header: Naming Conventions
-    items:
-    - 'Good: imageAltText, errorMessage, accessibleLabel, instructionsText'
-    - Avoid vague names like alt, msg, or label
-  - header: Localization
-    items:
-    - Use messageSource.getMessage(...) so alt text, ARIA labels, and error messages support every locale
-- type: body
-  title: API Contracts as Accessibility Contracts
-  groups:
-  - header: If It's Not in the Contract, the UI Can't Invent It
-    items:
-    - An inaccessible DTO has just name and imageUrl
-    - An accessible DTO adds imageAltText as a first-class field, not an afterthought
-- type: body
-  title: Error States, ARIA Support, and Exceptions
-  groups:
-  - header: Map API Responses to ARIA
-    items:
-    - A ValidationError model should carry field, message, and an isInvalid flag that maps to aria-invalid
-  - header: Exception Handling
-    items:
-    - An @ExceptionHandler for validation errors should return a clear list of field-level messages, not a generic failure
-- type: body
-  title: Testing Java Accessibility
-  groups:
-  - header: Checklist
-    items:
-    - The DTO includes alt text and accessible names
-    - Error messages are descriptive, with instructions included
-    - Error states are represented, localized strings are used, and exceptions return meaningful messages
+  - A free, open source framework that controls a web browser with code
+  - It opens pages, clicks, types, and navigates like a person
+  - It has no accessibility checks of its own
+  - It drives the page into the state you want to test
+- type: list
+  title: What Is Axe-core?
+  header: What Is Axe-core?
+  items:
+  - A free, open source accessibility rules engine
+  - Its rules are based on WCAG, the Web Content Accessibility Guidelines
+  - It scans a page and lists every rule the page breaks
+  - Each problem has a rule, a description, and a help link
+  - Selenium plus axe-core gives automated accessibility tests
+- type: list
+  title: Checking Attributes
+  header: Checking Attributes
+  items:
+  - getAttribute reads a value from the HTML, such as alt text
+  - getProperty reads the current value while the page runs
+  - getText reads the visible text
+  - Use them to confirm a name, a role, and the right state
+- type: list
+  title: Understanding Results
+  header: Understanding Results
+  items:
+  - 'Violations: rules the page failed'
+  - 'Passes: rules the page met'
+  - 'Incomplete: a person needs to check'
+  - 'Fix by impact: critical, serious, moderate, then minor'
+  - Automated tests do not catch everything
+- type: list
+  title: Organizing Your Tests
+  header: Organizing Your Tests
+  items:
+  - 'Page Object Model: one class for each page'
+  - The class holds locators and actions
+  - including() scans only part of a page
+  - excluding() skips part of a page
+  - Save reports and screenshots for the team
+- type: list
+  title: Code Examples
+  header: Code Examples
+  items:
+  - 'Example 1: Start the browser'
+  - 'Example 2: Run the scan'
+  - 'Example 3: Report and check'
+- type: list
+  title: Developer Checklist
+  header: Checklist
+  items:
+  - Selenium and axe-core are added to the project
+  - A scan runs on each key page and each key state
+  - The test fails when violations are found
+  - Reports are saved and shared
+  - Critical and serious issues are fixed first
+  - Manual testing still happens
 - type: list
   title: Recap
-  header: Java Accessibility Integration Review
+  header: Recap
   items:
-  - Accessibility failures often start at the service layer, not the UI
-  - DTOs need alt text, accessible names, and descriptive error messages as first-class fields
-  - Consistent, localized naming keeps accessibility metadata easy to find and use
-  - Exception handlers should return clear, field-level messages, never a generic failure
+  - Selenium drives the browser
+  - Axe-core checks the page
+  - Together they give repeatable accessibility tests in Java
+  - Read results by impact, and fix the worst problems first
 - type: list
   title: Key Takeaways
-  header: Java Accessibility Integration
+  header: Key Takeaways
   items:
-  - Accessibility is not only a front-end responsibility. It starts with your service layer
-  - Treat accessibility metadata as a first-class citizen in every DTO and API response
-  - Exception handling is part of accessibility too, because generic errors leave users stuck
+  - Selenium controls the browser, but does not check accessibility by itself
+  - Axe-core supplies the rules and the results
+  - Automated tests are one layer. Manual keyboard and screen reader testing is still needed
 - type: resources
   title: Resources
   header: Where to Learn More
   url: https://mnit-dot-a11y.github.io/java-axe-core/setup.html
 ---
 
-Java services provide the data, validation, and API responses that front ends rely on, so when accessibility is missing at the service layer, the UI can't compensate. This lesson applies the same end-to-end thinking as the C# module to Java models, DTOs, and controllers.
+Selenium is a framework that controls a web browser with code. Axe-core is an accessibility rules engine that scans a page and lists the rules it breaks. Together they give you automated accessibility tests.
 
-You'll see how to include alt text and accessible names in DTOs, write descriptive Bean Validation messages with `@NotBlank`, use `MessageSource` for localized accessibility strings, treat the API contract as an accessibility contract, and return explicit error states. It also covers exception handling: a validation `@ExceptionHandler` should return clear, field-level messages rather than a generic failure.
+This lesson is written for staff who are new to accessibility. It explains what each tool does, how to check attributes with Selenium, how to read scan results, and how to organize tests with the Page Object Model. It ends with three code examples and a developer checklist. Automated tests do not catch everything, so manual testing is still required.

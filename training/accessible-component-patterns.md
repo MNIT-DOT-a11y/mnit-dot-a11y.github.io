@@ -2,16 +2,16 @@
 layout: training-lesson
 title: Accessible Component Patterns
 seoTitle: Accessible Component Patterns - Accessibility training
-description: The core principles and reusable patterns for buttons, links, modals, tabs, accordions, and menus that work across every stack.
+description: The agreed patterns for menus, accordions, dialogs, and tabs, and the roles, states, and keyboard support every custom component needs.
 permalink: /training/accessible-component-patterns/
 slug: accessible-component-patterns
 section: patterns
 section_title: Technology-Agnostic Accessibility Patterns
 lesson_number: 13
 lesson_total: 16
-video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=68c2b11d-5305-48bd-98f3-b20755e98a6f&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
-video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Accessible-Component-Patterns-lesson-video_2.mp4?d=w68c2b11d530548bd98f3b20755e98a6f&csf=1&web=1"
-video_duration: 8 minutes
+video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=1b80820a-d816-4748-b425-3715eadf4c29&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
+video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Accessible-Component-Patterns-lesson-video_5.mp4?d=w1b80820ad8164748b4253715eadf4c29&csf=1&web=1"
+video_duration: 9 minutes
 deck: Accessible Component Patterns.pptx
 prev_slug: java-accessibility-integration
 prev_title: Java Accessibility Integration
@@ -21,12 +21,11 @@ resources:
 - title: UI Components
   url: /components/intro.html
 objectives:
-- 'Apply the five core principles to any UI component'
-- 'State the required behaviors for buttons, links, modals, tabs, accordions, and menus'
-- 'Recognize when a component is missing a role, name, or state announcement'
-- 'Test a component against the shared checklist'
-- 'See how these patterns feed the future Accessibility Pattern Playbook'
-- 'Connect component patterns to WCAG 2.1.1, 2.1.2, 2.4.7, 4.1.2, and 3.3.1'
+- Explain what a component pattern is and why it matters
+- Apply the first rule of ARIA by using native HTML elements first
+- Describe what roles, states, and properties tell assistive technology
+- 'Use the standard keys: Tab, arrow keys, Enter, Space, and Escape'
+- Check a component against the component checklist
 slides:
 - type: title
   title: Accessible Component Patterns
@@ -37,92 +36,92 @@ slides:
   title: Agenda
   header: Accessible Component Patterns
   items:
-  - Why shared component patterns matter
-  - Core principles every component follows
-  - Patterns for buttons, links, modals, and tabs
-  - Patterns for accordions and menus
-  - Testing accessible components
-- type: definitions
-  title: Core Principles of Accessible Components
+  - What a component pattern is
+  - The first rule of ARIA
+  - Roles, states, and properties
+  - Keyboard interaction
+  - 'Common patterns: menus, accordions, dialogs, tabs'
+  - Three code examples
+  - Component checklist
+- type: list
+  title: What Is a Component Pattern?
+  header: What Is a Component Pattern?
   items:
-  - term: Accessible Name
-    desc: Every component must have a clear, descriptive name.
-  - term: Correct Role
-    desc: Components must expose the correct semantic role.
-  - term: Keyboard Operability
-    desc: Components must support Space, Enter, and Arrow keys.
-  - term: Visible Focus
-    desc: Focus must be clearly visible at all times, and state changes must be announced.
-- type: body
-  title: Why Accessible Component Patterns Matter
-  groups:
-  - header: What Shared Patterns Ensure
-    items:
-    - Consistent behavior across applications and predictable keyboard interaction
-    - Correct roles and states, clear accessible names, and visible focus
-    - Meaningful announcements for screen readers
-  - header: Supports Several WCAG Criteria
-    items:
-    - Keyboard (2.1.1 and 2.1.2)
-    - Focus Visible (2.4.7)
-    - Name, Role, Value (4.1.2)
-    - Error Identification (3.3.1)
-- type: body
-  title: Buttons and Links
-  groups:
-  - header: Buttons
-    items:
-    - Must use <button>, support Enter and Space, have visible focus, and have an accessible name
-  - header: Links
-    items:
-    - Must use <a> with an href, be visually distinct, and never be used as a button
-- type: body
-  title: Modals and Tabs
-  groups:
-  - header: Modals
-    items:
-    - Must trap focus, return focus to the trigger, and have a clear accessible name
-  - header: Tabs
-    items:
-    - Must support arrow key navigation, expose correct roles (tab, tabpanel), and announce the active tab
-- type: body
-  title: Accordions and Menus
-  groups:
-  - header: Accordions
-    items:
-    - Must support Space/Enter, expose expanded/collapsed states, and have descriptive labels
-  - header: Menus
-    items:
-    - Must support arrow keys, expose correct roles, and announce selection
-- type: body
-  title: Testing Accessible Components
-  groups:
-  - header: Checklist
-    items:
-    - The component has an accessible name and exposes the correct role
-    - It supports keyboard interaction, with focus that is visible and predictable
-    - State changes are announced, and it behaves consistently across pages
+  - 'UI means user interface: the buttons, menus, and forms people use'
+  - Custom components are built with JavaScript when plain HTML is not enough
+  - 'Examples: menus, modal dialogs, tabs, accordions, sliders, carousels'
+  - A pattern is the agreed way a component should be built and behave
+- type: list
+  title: The First Rule of ARIA
+  header: The First Rule of ARIA
+  items:
+  - 'ARIA: Accessible Rich Internet Applications'
+  - If a native HTML element does the job, use it
+  - Native button, checkbox, and select have keyboard support and meaning built in
+  - Custom div and span elements have none of that
+  - Build it yourself, and you must add it all yourself
+- type: list
+  title: Roles, States, and Properties
+  header: Roles, States, and Properties
+  items:
+  - 'Role: what the component is, such as menu, dialog, or tablist'
+  - 'State: its condition right now, such as aria-expanded or aria-selected'
+  - 'Property: extra information or a relationship, such as aria-controls'
+  - The ARIA Authoring Practices Guide (APG) documents each pattern
+- type: list
+  title: Keyboard Interaction
+  header: Keyboard Interaction
+  items:
+  - Tab moves from one component to the next
+  - Arrow keys move inside a component
+  - Enter or Space activates the current item
+  - Escape closes a menu or dialog
+  - Focus must always be visible
+- type: list
+  title: Common Patterns
+  header: Common Patterns
+  items:
+  - 'Menu: role menu or menubar, arrow keys move between items'
+  - 'Accordion: each header is a button with aria-expanded and aria-controls'
+  - 'Modal dialog: role dialog and aria-modal, focus moves in, stays in, and returns'
+  - 'Tabs: tablist, tab, and tabpanel, with aria-selected on the active tab'
+- type: list
+  title: Code Examples
+  header: Code Examples
+  items:
+  - 'Example 1: Show More button'
+  - 'Example 2: Tabs'
+  - 'Example 3: Custom checkbox'
+- type: list
+  title: Component Checklist
+  header: Checklist
+  items:
+  - A native HTML element is used wherever one exists
+  - Role, name, and state are exposed to assistive technology
+  - The component works with the keyboard alone
+  - Focus is visible and moves in a logical order
+  - State changes are announced
 - type: list
   title: Recap
-  header: Component Patterns Review
+  header: Recap
   items:
-  - Every component needs an accessible name, a correct role, and visible focus
-  - Buttons, links, modals, tabs, accordions, and menus each have their own required behaviors
-  - Shared patterns apply across Angular, C#, Java, and every other stack we support
-  - Testing early against the checklist prevents issues from reaching QA
+  - Component patterns are the agreed way to build menus, dialogs, tabs, and accordions
+  - Use native HTML first
+  - Custom components need a role, a state, a name, and keyboard support
+  - Follow the APG so components behave the way users expect
 - type: list
   title: Key Takeaways
-  header: Accessible Component Patterns
+  header: Key Takeaways
   items:
-  - These patterns form the backbone of the future Accessibility Pattern Playbook
-  - Consistent components make accessibility predictable and easier to test
-  - When in doubt, check the component against all five core principles
+  - Native HTML elements come with accessibility built in
+  - Custom components need roles, states, properties, and keyboard support added by hand
+  - Standard patterns give users a consistent, predictable experience
 - type: resources
   title: Resources
   header: Where to Learn More
   url: https://mnit-dot-a11y.github.io/components/intro.html
 ---
 
-Shared component patterns make accessibility predictable, testable, and easier to maintain across every stack we support. When every button, modal, or tab behaves the same way, users know what to expect, and QA knows what to check.
+A component pattern is the agreed way a piece of the user interface (UI), such as a menu, a dialog, a set of tabs, or an accordion, should be built and should behave. When teams follow the same patterns, people who use a keyboard or a screen reader get a consistent, predictable experience.
 
-This lesson lays out the five principles every accessible component shares (accessible name, correct role, keyboard operability, visible focus, and state announcements) and applies them to the most common component types: buttons, links, modals, tabs, accordions, and menus. It ends with a short checklist for testing any component before it reaches QA.
+This lesson is written for staff who are new to accessibility. It explains the first rule of ARIA (Accessible Rich Internet Applications), which is to use a native HTML element whenever one exists. It then covers roles, states, and properties, the standard keyboard keys, and four common patterns. It ends with three code examples and a short checklist.

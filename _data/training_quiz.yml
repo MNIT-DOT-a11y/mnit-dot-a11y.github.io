@@ -274,111 +274,111 @@ nvda-basics:
 csharp-accessibility-integration:
   title: C# Accessibility Integration
   questions:
-  - q: Why does accessibility matter at the C# data layer?
+  - q: What is a linter?
     options:
-    - It doesn't, because accessibility is a front-end concern
-    - If the API omits alt text, labels, or error metadata, the UI cannot compensate for it
-    - C# renders the HTML
-    - Screen readers read C# directly
-    answer: 1
-    explain: Many failures originate in the back end. The UI can't invent alt text or error messages the API never sent.
-  - q: How should required-field validation messages be written?
+    - A tool that checks your code as you type
+    - A web browser
+    - A screen reader
+    - A database
+    answer: 0
+    explain: Axe Linter shows accessibility problems in the editor and in the Error List while you write code.
+  - q: Which problem needs a check on the running page, because a linter cannot find it?
     options:
-    - Left as the framework default
-    - Descriptive, like 'Display name is required.'
-    - As error codes only
-    - Omitted for performance
+    - A missing alt attribute in the markup
+    - Whether a user can move through the page with the keyboard
+    - A missing label in the markup
+    - A misspelled attribute
     answer: 1
-    explain: '[Required(ErrorMessage = "Display name is required.")] tells users what went wrong and how to fix it.'
-  - q: What does an IsInvalid flag in a ValidationError map to on the front end?
+    explain: A linter reads code without running it, so it cannot test keyboard movement or content that changes while the page runs.
+  - q: In the example unit test, what happens when the scan finds violations?
     options:
-    - aria-label
-    - aria-invalid
-    - role='button'
-    - tabindex
+    - The test passes
+    - The test fails and each violation is printed
+    - The browser closes with no message
+    - Nothing happens
     answer: 1
-    explain: Explicit error states let the UI set aria-invalid and link messages with aria-describedby.
+    explain: The test asserts that the number of violations is zero, then prints the description, element, and rule for each one.
 java-accessibility-integration:
   title: Java Accessibility Integration
   questions:
-  - q: Which Bean Validation annotation example does the training use for required fields?
+  - q: What is the job of Selenium in an accessibility test?
     options:
-    - '@NotBlank(message = "Display name is required.")'
-    - '@Required'
-    - '@Validate'
-    - '@Alt'
-    answer: 0
-    explain: Bean Validation messages should be clear and descriptive so users understand what to fix.
-  - q: What should an @ExceptionHandler for validation errors return?
-    options:
-    - A generic 500 error
-    - A clear list of field-level messages
-    - Nothing, just log it server-side
-    - A stack trace
+    - It checks the accessibility rules
+    - It controls the browser and drives the page into the state you want to test
+    - It writes the report
+    - It fixes the violations
     answer: 1
-    explain: Mapping field errors to ValidationError objects gives users clear, actionable feedback.
-  - q: What makes an API contract an 'accessibility contract'?
+    explain: Selenium has no accessibility checks of its own. Axe-core does the checking.
+  - q: What does an incomplete result mean?
     options:
-    - It uses HTTPS
-    - It guarantees accessibility fields like imageAltText are always present
-    - It returns JSON
-    - It has Swagger docs
+    - The scan crashed
+    - The tool could not decide, so a person needs to check
+    - The page passed
+    - The rule is switched off
     answer: 1
-    explain: If the API omits accessibility fields, the UI cannot invent them reliably, so they must be first-class.
+    explain: Incomplete items need a manual review.
+  - q: In what order should violations be fixed?
+    options:
+    - Minor first
+    - Critical, then serious, moderate, and minor
+    - Alphabetical order
+    - Newest first
+    answer: 1
+    explain: Fix by impact, starting with the problems that block users the most.
 accessible-component-patterns:
   title: Accessible Component Patterns
   questions:
-  - q: What must an accessible modal do?
+  - q: What is the first rule of ARIA?
     options:
-    - Trap focus, return focus to the trigger, and have a clear accessible name
-    - Open in a new tab
-    - Disable the keyboard
-    - Auto-close after 5 seconds
-    answer: 0
-    explain: Modals must manage focus in, within, and out, and be named so users know what opened.
-  - q: How should tabs be navigated by keyboard?
-    options:
-    - Only with the mouse
-    - With arrow keys, exposing tab and tabpanel roles
-    - With the Escape key
-    - With Ctrl + number
+    - Add ARIA attributes to every element
+    - If a native HTML element can do the job, use it
+    - Always build custom components
+    - Use ARIA only on buttons
     answer: 1
-    explain: Arrow keys move between tabs, roles identify the pattern, and the active tab is announced.
-  - q: Why do shared component patterns matter across Angular, C#, and Java teams?
+    explain: Native elements such as button, checkbox, and select come with keyboard support and meaning built in.
+  - q: What does aria-expanded tell a screen reader user?
     options:
-    - They reduce bundle size
-    - They make accessibility predictable, testable, and easier to maintain
-    - They are required by the browser
-    - They replace testing
+    - The size of the text
+    - Whether a section is open or closed
+    - Which page they are on
+    - The contrast of the colors
     answer: 1
-    explain: Consistent patterns mean consistent behavior for users and a shared checklist for developers and QA.
+    explain: aria-expanded is a state. It is true when the content is shown and false when it is hidden.
+  - q: In a set of tabs, which keys move from one tab to the next?
+    options:
+    - The Tab key
+    - The arrow keys
+    - The Escape key
+    - The Enter key
+    answer: 1
+    explain: The Tab key reaches the group of tabs once. The arrow keys then move between the tabs.
 error-messaging-and-focus-patterns:
   title: Error Messaging & Focus Interaction Patterns
   questions:
-  - q: Which is the correct error pattern?
+  - q: What does a tabindex of -1 do?
     options:
-    - Red border only
-    - Red border, error icon, descriptive message, and aria-describedby association
-    - A console.log message
-    - A color change on the label
+    - It removes the element from the page
+    - It lets code move focus to the element, but the Tab key skips it
+    - It makes the element first in the Tab order
+    - It hides the element from screen readers
     answer: 1
-    explain: Errors need text, association, and an announcement, never color alone.
-  - q: Where should focus go when a modal closes?
+    explain: This is useful for an error summary. The script can move focus to it, but it is not a stop in the normal Tab order.
+  - q: Which live region setting should most status messages use?
     options:
-    - To the top of the page
-    - Back to the element that triggered the modal
-    - To the footer
-    - Nowhere
+    - assertive
+    - polite
+    - 'off'
+    - urgent
     answer: 1
-    explain: Returning focus to the trigger keeps navigation predictable for keyboard and screen reader users.
-  - q: What is 'roving tabindex' used for?
+    explain: Polite waits for the user to pause. Assertive interrupts, so keep it for urgent problems.
+  - q: Which attribute connects an error message to its field, so the message is read with the field?
     options:
-    - Hiding elements from screen readers
-    - Managing focus within composite widgets like menus and tabs
-    - Styling focus rings
-    - Disabling keyboard access
-    answer: 1
-    explain: Roving tabindex lets one Tab stop enter a composite widget, with arrow keys moving focus inside it.
+    - aria-describedby
+    - aria-hidden
+    - role
+    - tabindex
+    answer: 0
+    explain: aria-describedby points to the message. aria-invalid then marks the field as having an error.
 accessibility-in-sdlc:
   title: Accessibility in SDLC
   questions:
@@ -409,27 +409,27 @@ accessibility-in-sdlc:
 accessibility-in-code-review:
   title: Accessibility in Code Review
   questions:
-  - q: Why is code review such an effective place to catch accessibility issues?
+  - q: What does the phrase shift left mean?
     options:
-    - Because reviewers use screen readers
-    - It is one of the earliest checkpoints, before QA or production
-    - Because it's automated
-    - Because it replaces testing
+    - Move the page layout to the left
+    - Find issues early in development, not after release
+    - Align all text to the left
+    - Review only the HTML
     answer: 1
-    explain: When reviewers know what to look for, defects are far easier to prevent and fix.
-  - q: Which is an example of incorrect ARIA usage a reviewer should flag?
+    explain: The earlier an issue is found, the cheaper it is to fix.
+  - q: 'You see outline: none applied to every focused element. What should a reviewer do?'
     options:
-    - aria-expanded on an accordion header
-    - aria-describedby linking an error message
-    - Adding a redundant role to a native <button>
-    - role='dialog' on a modal
-    answer: 2
-    explain: Redundant roles, ARIA on native elements, and fake controls without keyboard support are common defects.
-  - q: When reviewing a modal, what focus behavior should you verify?
-    options:
-    - Focus stays on the page behind the modal
-    - Focus moves in, cycles within, Escape closes, and focus returns to the trigger
-    - Focus goes to the footer
-    - Focus is disabled
+    - Approve it
+    - Flag it, because it hides the focus indicator from keyboard users
+    - Ask for a larger font
+    - Skip the CSS
     answer: 1
-    explain: Modal focus management is one of the most common fixes reviewers ask for.
+    explain: Keyboard users rely on the focus outline. It should only be removed when a clear replacement is added.
+  - q: A tooltip opens on mouseover and closes on mouseout only. What is missing?
+    options:
+    - A larger tooltip
+    - Focus and blur handlers, so keyboard users get it too
+    - A color change
+    - Nothing is missing
+    answer: 1
+    explain: Mouse events only work for mouse users. Focus and blur do the same job for the keyboard.

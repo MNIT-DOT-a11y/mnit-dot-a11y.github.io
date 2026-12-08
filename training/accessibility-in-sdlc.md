@@ -9,8 +9,8 @@ section: workflow
 section_title: Developer Workflow Integration
 lesson_number: 15
 lesson_total: 16
-video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=550cba84-ad40-495d-94b6-13301e22d535&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
-video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Accessibility-in-SDLC-lesson-video.mp4?d=w550cba84ad40495d94b613301e22d535&csf=1&web=1"
+video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=89910f5b-50bd-48f0-b3c2-bf20accfdfc0&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
+video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Accessibility-in-SDLC-lesson-video_2.mp4?d=w89910f5b50bd48f0b3c2bf20accfdfc0&csf=1&web=1"
 video_duration: 10 minutes
 deck: Accessibility in SDLC.pptx
 prev_slug: error-messaging-and-focus-patterns

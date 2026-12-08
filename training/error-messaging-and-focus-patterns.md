@@ -2,16 +2,16 @@
 layout: training-lesson
 title: Error Messaging & Focus Interaction Patterns
 seoTitle: Error Messaging & Focus Interaction Patterns - Accessibility training
-description: Shared patterns for clear, announced error messages and predictable focus behavior in modals, tabs, and composite widgets.
+description: How to manage focus, keep it visible, announce updates with live regions, and write error messages every user can find and fix.
 permalink: /training/error-messaging-and-focus-patterns/
 slug: error-messaging-and-focus-patterns
 section: patterns
 section_title: Technology-Agnostic Accessibility Patterns
 lesson_number: 14
 lesson_total: 16
-video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=df44f89a-d1fe-4cd5-943f-1723188fcb87&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
-video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Error-Messaging-and-Focus-Interaction-Patterns-lesson-video_2.mp4?d=wdf44f89ad1fe4cd5943f1723188fcb87&csf=1&web=1"
-video_duration: 9 minutes
+video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=2eff032e-1a54-4d30-a6ec-65d03797a3b7&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
+video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Error-Messaging-and-Focus-Interaction-Patterns-lesson-video_5.mp4?d=w2eff032e1a544d30a6ec65d03797a3b7&csf=1&web=1"
+video_duration: 8 minutes
 deck: Error Messaging and Focus Interaction Patterns.pptx
 prev_slug: accessible-component-patterns
 prev_title: Accessible Component Patterns
@@ -25,11 +25,11 @@ resources:
 - title: UI Components
   url: /components/intro.html
 objectives:
-- 'Build error messages that are descriptive, associated, and announced'
-- 'Distinguish a correct error pattern from a color-only one'
-- 'Manage focus for modals: move in, trap, close on Escape, return to the trigger'
-- 'Apply arrow-key navigation and roving tabindex to composite widgets'
-- 'Test error and focus patterns against WCAG 3.3.1, 3.3.3, 2.4.7, 2.1.1, and 2.1.2'
+- Explain what focus is and how code can move it
+- Keep the focus indicator visible
+- Choose between polite and assertive live regions
+- Connect an error message to its field with aria-describedby and aria-invalid
+- Check a form against the error and focus checklist
 slides:
 - type: title
   title: Error Messaging & Focus Interaction Patterns
@@ -40,95 +40,95 @@ slides:
   title: Agenda
   header: Error Messaging & Focus Interaction Patterns
   items:
-  - Why these patterns matter
-  - Error messaging core principles
-  - Focus interaction core principles
-  - Unified error and focus examples
-  - Testing error and focus patterns
-- type: definitions
-  title: Supports Several WCAG Criteria
+  - Why errors and focus matter
+  - What focus is and how to manage it
+  - Visible focus indicators
+  - Announcing updates with live regions
+  - Accessible error messages
+  - Three code examples
+  - Error and focus checklist
+- type: list
+  title: Why Errors and Focus Matter
+  header: Why Errors and Focus Matter
   items:
-  - term: Error Identification (3.3.1)
-    desc: Errors must be identified in text, not color alone.
-  - term: Error Suggestions (3.3.3)
-    desc: Error messages should explain how to fix the problem.
-  - term: Focus Visible (2.4.7)
-    desc: A visible focus indicator must always be present.
-  - term: Keyboard (2.1.1) and No Keyboard Trap (2.1.2)
-    desc: Every component must support Space, Enter, and Arrow key interaction.
-- type: body
-  title: Why Error Messaging & Focus Interaction Matter
-  groups:
-  - header: What These Patterns Ensure
-    items:
-    - Users understand what went wrong and can recover from mistakes
-    - Errors are announced to screen readers, and focus moves logically and stays visible
-    - Interactions follow WCAG and our standards
-- type: body
-  title: Error Messaging Patterns
-  groups:
-  - header: Core Principles
-    items:
-    - Errors must include text, not just color, and be programmatically associated with fields
-    - Errors must be announced to screen readers and visible at all magnification levels
-    - Errors must be consistent across the application
-  - header: Correct vs. Incorrect
-    items:
-    - 'Correct: red border, error icon, descriptive message, and an aria-describedby association'
-    - 'Incorrect: a red border alone, with no text, icon, or ARIA association'
-- type: body
-  title: Focus Interaction Patterns
-  groups:
-  - header: Core Principles
-    items:
-    - Focus must always be visible and move logically
-    - Focus must be trapped inside modals and return to the triggering element
-    - Components must support Space, Enter, and Arrow keys
-  - header: Common Interaction Patterns
-    items:
-    - Arrow key navigation for menus and tabs, Space/Enter activation for buttons
-    - Escape to close dialogs, roving tabindex for composite widgets, and focus trapping for modals
-- type: body
-  title: Unified Error and Focus Examples
-  groups:
-  - header: Accessible Error Pattern
-    items:
-    - Descriptive, associated, announced, and visible at 200% and 400% zoom
-  - header: Accessible Modal Pattern
-    items:
-    - Focus moves into the modal and is trapped inside; Escape closes it and returns focus to the trigger; the modal has a clear accessible name
-  - header: Accessible Tab Pattern
-    items:
-    - Arrow keys move between tabs, panels have correct roles, the active tab is announced, and focus stays predictable
-- type: body
-  title: Testing Error and Focus Patterns
-  groups:
-  - header: Checklist
-    items:
-    - Errors are descriptive, associated with their fields, and announced
-    - Focus is visible and predictable, and it is trapped correctly in modals
-    - Do components support keyboard interaction, and are state changes announced?
+  - Modern pages change without reloading
+  - A screen reader user may not know anything changed
+  - A keyboard user can lose their place
+  - An error that is not announced is an error the user never finds
+- type: list
+  title: Managing Focus
+  header: Managing Focus
+  items:
+  - Focus is the element that receives the next key press
+  - The focus() method moves focus with code
+  - tabindex 0 places an element in the Tab order
+  - tabindex -1 lets code focus it, but the Tab key skips it
+  - Modal dialogs move focus in, keep it in, and return it
+  - Supports WCAG 2.4.3 Focus Order
+- type: list
+  title: Visible Focus Indicators
+  header: Visible Focus Indicators
+  items:
+  - Keyboard users rely on the focus outline
+  - 'Writing outline: none in CSS hides focus completely'
+  - Only remove the outline if you add a clear replacement
+  - Aim for at least 3 to 1 contrast on the indicator
+  - Avoid tabindex values greater than 0
+- type: list
+  title: Live Regions
+  header: Live Regions
+  items:
+  - A live region is an area a screen reader watches for changes
+  - 'aria-live polite: waits for a pause, use for most messages'
+  - 'aria-live assertive: interrupts, use only for urgent problems'
+  - role status is a ready-made polite region
+  - role alert is a ready-made assertive region
+- type: list
+  title: Accessible Error Messages
+  header: Accessible Error Messages
+  items:
+  - Describe the error in text, next to the field
+  - aria-invalid marks the field as having an error
+  - aria-describedby connects the message to the field
+  - For several errors, add a summary and move focus to it
+- type: list
+  title: Code Examples
+  header: Code Examples
+  items:
+  - 'Example 1: Error summary'
+  - 'Example 2: Error on the field'
+  - 'Example 3: Status message'
+- type: list
+  title: Error and Focus Checklist
+  header: Checklist
+  items:
+  - Focus is always visible
+  - Focus moves to new content, and returns when it closes
+  - Errors are described in text and connected to their field
+  - Errors are announced by a screen reader
+  - Status messages use a polite live region
 - type: list
   title: Recap
-  header: Error Messaging & Focus Review
+  header: Recap
   items:
-  - Error messages need text, association, and an announcement, never color alone
-  - Focus must always be visible, move logically, and trap correctly inside modals
-  - Modals, tabs, and error flows each have their own predictable interaction pattern
-  - Testing early against the checklist prevents issues from reaching QA
+  - Pages change without reloading, so tell every user what changed
+  - Manage focus so keyboard users never lose their place
+  - Keep the focus indicator visible
+  - Use live regions to announce updates
+  - Connect every error message to its field
 - type: list
   title: Key Takeaways
-  header: Error Messaging & Focus Interaction Patterns
+  header: Key Takeaways
   items:
-  - Consistent error and focus patterns reduce user confusion across every application
-  - A modal isn't accessible until focus traps, returns to the trigger, and Escape closes it
-  - Every pattern here maps directly to a specific WCAG success criterion
+  - If a change is not announced, a screen reader user does not know it happened
+  - If focus is not visible, a keyboard user is lost
+  - A clear error, connected to its field, lets everyone fix a mistake and move on
 - type: resources
   title: Resources
   header: Where to Learn More
   url: https://mnit-dot-a11y.github.io/how-to-test/keyboard-focus/
 ---
 
-Whether users can understand a problem, recover from a mistake, and keep moving through an application comes down to two things: how errors are communicated and how focus behaves. This lesson defines shared patterns for both so every application gives consistent, accessible feedback.
+Modern pages change without reloading. A form checks an answer, a message appears, or a window pops up. A person using a screen reader may not know anything changed, and a person using only the keyboard can lose their place.
 
-Error messages must include text (not just color), be programmatically associated with their field, be announced to screen readers, and remain visible at every magnification level. Focus must stay visible, move logically, trap correctly inside modals, and return to the triggering element. The lesson brings these together in unified examples for errors, modals, and tabs, plus a testing checklist.
+This lesson is written for staff who are new to accessibility. It explains what focus is and how to manage it, why the focus outline must stay visible, how live regions announce updates, and how to connect an error message to its field. It ends with three code examples and a short checklist.
