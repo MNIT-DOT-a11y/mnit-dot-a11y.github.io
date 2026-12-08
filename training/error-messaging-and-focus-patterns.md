@@ -9,9 +9,9 @@ section: patterns
 section_title: Technology-Agnostic Accessibility Patterns
 lesson_number: 14
 lesson_total: 16
-video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=2eff032e-1a54-4d30-a6ec-65d03797a3b7&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
-video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Error-Messaging-and-Focus-Interaction-Patterns-lesson-video_5.mp4?d=w2eff032e1a544d30a6ec65d03797a3b7&csf=1&web=1"
-video_duration: 8 minutes
+video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=e356d13e-dcdc-4cc9-9b08-84b45e80ddcd&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
+video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Error-Messaging-and-Focus-Interaction-Patterns-lesson-video_6.mp4?d=we356d13edcdc4cc99b0884b45e80ddcd&csf=1&web=1"
+video_duration: 7 minutes
 deck: Error Messaging and Focus Interaction Patterns.pptx
 prev_slug: accessible-component-patterns
 prev_title: Accessible Component Patterns
