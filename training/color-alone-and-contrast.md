@@ -8,7 +8,7 @@ slug: color-alone-and-contrast
 section: core-testing
 section_title: Accessibility Testing
 lesson_number: 6
-lesson_total: 16
+lesson_total: 20
 deck: Color Alone and Color Contrast.pptx
 prev_slug: keyboard-testing
 prev_title: Keyboard Testing

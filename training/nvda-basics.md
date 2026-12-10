@@ -8,7 +8,7 @@ slug: nvda-basics
 section: core-testing
 section_title: Accessibility Testing
 lesson_number: 10
-lesson_total: 16
+lesson_total: 20
 deck: NVDA Basics.pptx
 prev_slug: axe-devtools-basics
 prev_title: Axe DevTools Basics

@@ -8,13 +8,15 @@ slug: accessibility-in-code-review
 section: workflow
 section_title: Developer Workflow Integration
 lesson_number: 16
-lesson_total: 16
+lesson_total: 20
 video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=5e7946e2-aaa6-4622-a276-84397c3b3f96&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
 video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Accessibility-in-Code-Review-lesson-video_4.mp4?d=w5e7946e2aaa64622a27684397c3b3f96&csf=1&web=1"
 video_duration: 7 minutes
 deck: Accessibility in Code Review.pptx
 prev_slug: accessibility-in-sdlc
 prev_title: Accessibility in SDLC
+next_slug: accessibility-in-github-workflows
+next_title: Accessibility in GitHub Workflows
 resources:
 - title: Developer Guides
   url: /developer-guides.html

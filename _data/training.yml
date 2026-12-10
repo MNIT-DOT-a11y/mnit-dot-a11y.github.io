@@ -85,11 +85,10 @@ sections:
         title: Accessibility in SDLC
       - slug: accessibility-in-code-review
         title: Accessibility in Code Review
-      - title: Accessibility in GitHub Workflows
-        status: coming-soon
-      - title: Developer Accessibility Checklist
-        url: /code-review-checklist/
-        note: Reference page
+      - slug: accessibility-in-github-workflows
+        title: Accessibility in GitHub Workflows
+      - slug: developer-accessibility-checklist
+        title: Developer Accessibility Checklist
 
   - id: advanced
     title: Optional Advanced Training
@@ -97,10 +96,10 @@ sections:
       Deeper coverage of complex topics. Optional, but recommended for developers working with
       data-heavy interfaces, dashboards, or applications that rely on structured content.
     lessons:
-      - title: Accessible Tables & Data Grids
-        status: coming-soon
-      - title: Accessible Charts & Data Visualization
-        status: coming-soon
+      - slug: accessible-tables-and-data-grids
+        title: Accessible Tables & Data Grids
+      - slug: accessible-charts-and-data-visualization
+        title: Accessible Charts & Data Visualization
 
   - id: create-communicate
     title: "Create & Communicate"

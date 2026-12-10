@@ -8,7 +8,7 @@ slug: java-accessibility-integration
 section: language-specific
 section_title: Language-Specific Accessibility Integration
 lesson_number: 12
-lesson_total: 16
+lesson_total: 20
 video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=8e8cb801-5a10-4c3a-aff2-beec6c15a012&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
 video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Java-Accessibility-Integration-lesson-video_5.mp4?d=w8e8cb8015a104c3aaff2beec6c15a012&csf=1&web=1"
 video_duration: 6 minutes

@@ -8,7 +8,7 @@ slug: zoom-and-magnification
 section: core-testing
 section_title: Accessibility Testing
 lesson_number: 7
-lesson_total: 16
+lesson_total: 20
 deck: Zoom and Magnification.pptx
 prev_slug: color-alone-and-contrast
 prev_title: Color Alone & Color Contrast

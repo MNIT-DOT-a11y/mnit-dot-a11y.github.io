@@ -2,24 +2,31 @@
 layout: training-lesson
 title: HTML Accessibility Fundamentals
 seoTitle: HTML Accessibility Fundamentals - Accessibility training
-description: 'How semantic HTML gives assistive technologies the structure they need: headings, links, buttons, forms, and tables done right.'
+description: 'How HTML elements give a page its meaning: page regions, headings, image text alternatives, links, buttons, page title, and language.'
 permalink: /training/html-accessibility-fundamentals/
 slug: html-accessibility-fundamentals
 section: foundations
 section_title: Accessibility Foundations
 lesson_number: 2
-lesson_total: 16
+lesson_total: 20
+video_embed: https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=0cde9aa1-1bed-4857-ab17-f2d805cf19c9&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create
+video_link: https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/HTML-Accessibility-Fundamentals-lesson-video.mp4?d=w0cde9aa11bed4857ab17f2d805cf19c9&csf=1&web=1
+video_duration: 5 minutes
 deck: HTML Accessibility Fundamentals.pptx
 prev_slug: accessibility-foundations
 prev_title: Accessibility Foundations
 next_slug: aria-fundamentals
 next_title: ARIA Fundamentals
+resources:
+- title: UI Components
+  url: /components/intro.html
 objectives:
-- 'Choose the semantic element that matches an element''s purpose'
-- 'Structure a page with one `h1` and a logical heading order'
-- 'Use `a` for navigation and `button` for actions, with descriptive text'
-- 'Build forms with programmatically associated labels'
-- 'Avoid common pitfalls like layout tables and images of text'
+- Explain what semantic HTML is and why assistive technology relies on it
+- Mark page regions with header, nav, main, and footer
+- Build a heading outline with one h1 and no skipped levels
+- Write text alternatives for images
+- Choose between a link and a button
+- Check a page against the HTML checklist
 slides:
 - type: title
   title: HTML Accessibility Fundamentals
@@ -30,130 +37,89 @@ slides:
   title: Agenda
   header: HTML Accessibility Fundamentals
   items:
-  - Why HTML matters for accessibility
-  - Semantic HTML
-  - Headings and page structure
-  - Links, buttons, forms, and tables
-  - Common pitfalls to avoid
-  - How HTML supports WCAG
-- type: definitions
-  title: Choose the Right Element
-  items:
-  - term: <button>
-    desc: Use instead of a clickable <div>.
-  - term: <nav>
-    desc: Use for navigation regions.
-  - term: <main>
-    desc: Use for primary page content.
-  - term: <label>
-    desc: Use to programmatically name every form field.
-- type: body
+  - Why HTML matters
+  - Page regions and headings
+  - Text alternatives for images
+  - Links and buttons
+  - Page title and language
+  - Three code examples
+  - HTML checklist
+- type: list
   title: Why HTML Matters
-  groups:
-  - header: The Backbone of Accessibility
-    items:
-    - Screen readers, magnifiers, and voice control all depend on HTML structure
-    - HTML tells assistive tech what the page contains, what's interactive, and how to navigate
-  - header: When HTML Is Misused
-    items:
-    - Overusing <div> and <span> removes the semantic meaning assistive tech needs
-    - Leads to missing labels, broken focus order, inaccessible buttons
-- type: body
-  title: Semantic HTML
-  groups:
-  - header: Use Elements That Describe Their Purpose
-    items:
-    - <button> instead of clickable <div>s
-    - <nav>, <header>, <footer>, <main> for page structure
-    - <form> and <label> for input groups
-    - <table> only for tabular data
-    - Headings (<h1> to <h6>) to create a logical outline
-  - header: Why It Pays Off
-    items:
-    - Built-in keyboard support and accessibility roles
-    - Less reliance on ARIA and custom scripting
-    - Fewer accessibility bugs for QA to catch later
-- type: body
-  title: Headings and Page Structure
-  groups:
-  - header: Navigation Shortcuts for Screen Reader Users
-    items:
-    - Use one <h1> per page
-    - Follow a logical order and never skip levels
-    - Use headings to outline content, not to style text
-  - header: Supports WCAG 2.4.6
-    items:
-    - Headings and Labels: a predictable structure helps users understand the hierarchy
-- type: body
+  header: Why HTML Matters
+  items:
+  - HTML is the markup language web pages are written in
+  - Each element tells the browser what the content is
+  - Assistive technology relies on that meaning
+  - 'Semantic HTML: use the element that describes the content'
+- type: list
+  title: Regions and Headings
+  header: Regions and Headings
+  items:
+  - header, nav, main, and footer mark the regions of a page
+  - Screen reader users jump from region to region
+  - Headings h1 to h6 form an outline of the page
+  - One h1 for the page title, and no skipped levels
+- type: list
+  title: Images
+  header: Images
+  items:
+  - Every image needs an alt attribute
+  - Describe what the image shows, or what it does
+  - Decorative images get an empty alt
+  - Supports WCAG 1.1.1 Non-text Content
+- type: list
   title: Links and Buttons
-  groups:
-  - header: Use the Right Element for the Job
-    items:
-    - <a> for navigation
-    - <button> for actions
-    - Never a <div> or <span> as an interactive element
-    - Descriptive link text (“View Report,” not “Click Here”)
-  - header: Supports WCAG 2.4.4
-    items:
-    - Link Purpose: assistive tech can announce the correct role
-- type: body
-  title: Forms and Labels
-  groups:
-  - header: Built-In Tools, If You Use Them
-    items:
-    - Every input needs a <label>
-    - Associate labels programmatically with for and id
-    - Use <fieldset> and <legend> for grouped inputs
-    - Use native controls whenever possible
-    - Provide clear, descriptive error messages
-  - header: Supports WCAG 3.3.1 & 3.3.2
-    items:
-    - Labels or Instructions, and Error Identification
-- type: body
-  title: Tables
-  groups:
-  - header: For Data, Never for Layout
-    items:
-    - <th> for headers, with scope="col" or scope="row"
-    - A <caption> describing the table's purpose
-    - A logical reading order
-  - header: Supports WCAG 1.3.1
-    items:
-    - Info and Relationships
-- type: body
-  title: Avoiding Common Pitfalls
-  groups:
-  - header: Barriers Developers Create Unintentionally
-    items:
-    - Using <div> for everything
-    - Replacing native controls with custom ones
-    - Using images of text
-    - Clickable elements without keyboard support
-    - Forgetting labels, skipping heading levels
-    - Tables used for layout, color used alone to convey meaning
+  header: Links and Buttons
+  items:
+  - A link goes somewhere
+  - A button does something
+  - Link text says where it goes, not "click here"
+  - Never use a div as a button
+- type: list
+  title: Title and Language
+  header: Title and Language
+  items:
+  - The title element names the page
+  - The lang attribute sets the language
+  - 'Lists use real list elements: ul, ol, and li'
+- type: list
+  title: Code Examples
+  header: Code Examples
+  items:
+  - 'Example 1: Page regions'
+  - 'Example 2: Heading outline'
+  - 'Example 3: Image, link, and button'
+- type: list
+  title: HTML Checklist
+  header: Checklist
+  items:
+  - Page regions use header, nav, main, and footer
+  - Headings are in order, with one h1
+  - Images have alt text
+  - Links and buttons are real elements with clear text
+  - The page has a title and a language
 - type: list
   title: Recap
-  header: HTML Fundamentals Review
+  header: Recap
   items:
-  - HTML is the backbone every assistive technology depends on
-  - Semantic elements over generic <div> and <span>
-  - Logical headings, correct links and buttons, real labels
-  - Tables for data only, never layout
-  - How semantic HTML maps to eight WCAG success criteria
+  - HTML gives content its meaning
+  - Regions and headings let people find their way
+  - Images need text alternatives
+  - Links and buttons should be the real elements
 - type: list
   title: Key Takeaways
-  header: HTML Accessibility Fundamentals
+  header: Key Takeaways
   items:
-  - Choosing the right element does most of the accessibility work for you
-  - Semantic HTML reduces the ARIA and custom scripting you'll need later
-  - These fundamentals meet many WCAG requirements automatically
-  - 'Up next: ARIA Fundamentals'
+  - Good HTML gives you much of accessibility for free
+  - Choose elements for what they mean, not how they look
+  - When the structure is right, every other accessibility task gets easier
 - type: resources
   title: Resources
   header: Where to Learn More
-  url: https://mnit-dot-a11y.github.io/code-review-checklist/
+  url: https://mnit-dot-a11y.github.io/components/intro.html
 ---
 
-Semantic HTML is the backbone that screen readers, magnifiers, and voice control depend on. When markup describes what content *is* (a button, a navigation region, a heading), assistive technology can announce it and users can operate it. When everything is a `div` or `span`, that meaning disappears and the barriers start.
+HTML (HyperText Markup Language) is the language web pages are written in. Each element tells the browser, and assistive technology such as a screen reader, what a piece of content is. When the right elements are used, much of accessibility comes built in.
 
-This lesson walks through the elements that matter most: headings that form a logical outline, links for navigation versus buttons for actions, real form labels associated with their inputs, and tables reserved for tabular data. It closes with the pitfalls developers create without meaning to, and shows how good HTML satisfies several WCAG success criteria before any ARIA is needed.
+This lesson is written for staff who are new to accessibility. It covers page regions and headings, text alternatives for images, the difference between a link and a button, and the page title and language. It ends with three code examples and a short checklist.

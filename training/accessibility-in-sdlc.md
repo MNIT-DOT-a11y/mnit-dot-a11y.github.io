@@ -8,7 +8,7 @@ slug: accessibility-in-sdlc
 section: workflow
 section_title: Developer Workflow Integration
 lesson_number: 15
-lesson_total: 16
+lesson_total: 20
 video_embed: "https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=9807dce5-5988-4c39-9d04-f8e4be11b040&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
 video_link: "https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Accessibility-in-SDLC-lesson-video_3.mp4?d=w9807dce559884c399d04f8e4be11b040&csf=1&web=1"
 video_duration: 9 minutes

@@ -8,7 +8,7 @@ slug: text-spacing
 section: core-testing
 section_title: Accessibility Testing
 lesson_number: 8
-lesson_total: 16
+lesson_total: 20
 deck: Text Spacing.pptx
 prev_slug: zoom-and-magnification
 prev_title: Zoom & Magnification

@@ -8,7 +8,7 @@ slug: accessibility-foundations
 section: foundations
 section_title: Accessibility Foundations
 lesson_number: 1
-lesson_total: 16
+lesson_total: 20
 deck: Accessibility Foundations.pptx
 next_slug: html-accessibility-fundamentals
 next_title: HTML Accessibility Fundamentals

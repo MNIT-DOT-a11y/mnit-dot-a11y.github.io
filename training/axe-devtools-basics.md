@@ -8,7 +8,7 @@ slug: axe-devtools-basics
 section: core-testing
 section_title: Accessibility Testing
 lesson_number: 9
-lesson_total: 16
+lesson_total: 20
 deck: Axe DevTools Basics.pptx
 prev_slug: text-spacing
 prev_title: Text Spacing

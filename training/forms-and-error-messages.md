@@ -2,24 +2,33 @@
 layout: training-lesson
 title: Forms & Error Messages
 seoTitle: Forms & Error Messages - Accessibility training
-description: Labels, instructions, required fields, accessible error messages, and focus management for forms users can actually complete.
+description: 'How to build forms everyone can complete: connected labels, grouped fields, clear required fields, and error messages that explain the fix.'
 permalink: /training/forms-and-error-messages/
 slug: forms-and-error-messages
 section: foundations
 section_title: Accessibility Foundations
 lesson_number: 4
-lesson_total: 16
+lesson_total: 20
+video_embed: https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=9a45e790-4ccd-42cf-9c85-a9f38161f2d4&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create
+video_link: https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/Forms-and-Error-Messages-lesson-video.mp4?d=w9a45e7904ccd42cf9c85a9f38161f2d4&csf=1&web=1
+video_duration: 5 minutes
 deck: Forms and Error Messages.pptx
 prev_slug: aria-fundamentals
 prev_title: ARIA Fundamentals
 next_section: core-testing
 next_section_title: Accessibility Testing
+resources:
+- title: Form component guide
+  url: /components/form.html
+- title: Forms and input fields
+  url: /how-to-test/form/
 objectives:
-- 'Associate every input with a visible, programmatic label'
-- 'Place instructions and required-field indicators where users will find them'
-- 'Write specific error messages linked with `aria-describedby` and announced with `role="alert"`'
-- 'Move focus to the first error after a failed submission'
-- 'Group related inputs so their relationship is announced'
+- Explain why a form field needs a label in the code
+- Connect a visible label to its field
+- Group related fields with fieldset and legend
+- Mark required fields in text and in code
+- Write an error message that says what went wrong and how to fix it
+- Check a form against the form checklist
 slides:
 - type: title
   title: Forms & Error Messages
@@ -30,121 +39,90 @@ slides:
   title: Agenda
   header: Forms & Error Messages
   items:
-  - Why accessible forms matter
-  - Labels and programmatic association
-  - Instructions, help text, and required fields
-  - Accessible error messages
-  - Focus management during errors
+  - Why forms matter
+  - Labels and instructions
   - Grouping related fields
-  - Common pitfalls to avoid
-- type: definitions
-  title: WCAG Criteria for Accessible Forms
+  - Required fields and input help
+  - Error messages
+  - Three code examples
+  - Form checklist
+- type: list
+  title: Why Forms Matter
+  header: Why Forms Matter
   items:
-  - term: Labels or Instructions
-    desc: Every field needs clear, visible guidance.
-  - term: Error Identification
-    desc: Errors must be identified in text, not color alone.
-  - term: Focus Order
-    desc: Focus must move predictably through the form.
-  - term: Name, Role, Value
-    desc: Assistive tech must expose each field's state.
-- type: body
-  title: Why Accessible Forms Matter
-  groups:
-  - header: Where Users Get Stuck
-    items:
-    - Forms are where users enter information and complete critical tasks
-    - Missing labels, focus behavior, or error messages leave users confused or stuck
-  - header: Supports Several WCAG Criteria
-    items:
-    - Labels or Instructions, Error Identification, Error Prevention
-    - Focus Order, Name Role Value
-- type: body
-  title: Labels and Programmatic Association
-  groups:
-  - header: Every Field Needs a Real Label
-    items:
-    - Labels must be programmatically associated using for and id
-    - <label for="email">Email address</label> + <input id="email">
-    - Screen readers announce “Email address, edit text” instead of leaving users guessing
-  - header: Avoid Placeholder-Only Labels
-    items:
-    - Placeholders disappear when users type
-    - Not announced consistently by screen readers
-- type: body
-  title: Instructions and Required Fields
-  groups:
-  - header: Instructions Belong Near the Field
-    items:
-    - “Enter your full legal name.”
-    - “Password must be at least twelve characters.”
-    - Should not rely on color alone
-  - header: Required Fields
-    items:
-    - Indicated both visually and programmatically
-    - <label>Phone number <span aria-hidden="true">*</span></label> + aria-required="true"
-- type: body
-  title: Accessible Error Messages
-  groups:
-  - header: Clear, Specific, Linked to the Field
-    items:
-    - aria-describedby links the field to its error text
-    - role="alert" so the error is announced immediately
-    - Avoid vague messages like “Invalid input.”
-  - header: Effective Error Messages…
-    items:
-    - Identify the field, describe the issue, explain what to do
-    - “Enter a valid email format, such as name@example.com.”
-- type: body
-  title: Focus Management During Errors
-  groups:
-  - header: Move Focus to the Problem
-    items:
-    - On submission failure, move focus to the first error automatically
-    - Helps keyboard and screen reader users find the issue immediately
-    - After correction, focus returns to the appropriate field
-- type: body
+  - A sighted user sees a label next to a box
+  - A screen reader user hears only what the code provides
+  - A field with no label is a mystery
+  - Supports WCAG 3.3.1 Error Identification and 3.3.2 Labels or Instructions
+- type: list
+  title: Labels and Instructions
+  header: Labels and Instructions
+  items:
+  - Every field has a visible label
+  - The label is connected to the field in the code
+  - Placeholder text is not a label
+  - Instructions come before the field
+- type: list
   title: Grouping Related Fields
-  groups:
-  - header: Use Fieldset and Legend
-    items:
-    - Groups related inputs like radio buttons or checkboxes
-    - <fieldset><legend>Preferred contact method</legend>…
-    - Helps assistive tech understand the relationship between fields
-- type: body
-  title: Avoiding Common Pitfalls
-  groups:
-  - header: Barriers Developers Create
-    items:
-    - Using placeholders instead of labels
-    - Placing error messages far from the field
-    - Relying on color alone to indicate errors
-    - Failing to associate labels correctly
-    - Creating custom controls without ARIA
-    - Skipping focus management, vague error messages
+  header: Grouping Related Fields
+  items:
+  - fieldset groups related fields
+  - legend names the group
+  - Use them for radio buttons and checkboxes
+  - The legend is read along with each choice
+- type: list
+  title: Required Fields and Input Help
+  header: Required Fields and Input Help
+  items:
+  - Say which fields are required, in words
+  - Do not rely on color or an asterisk alone
+  - The required attribute tells assistive technology
+  - autocomplete fills in common details
+- type: list
+  title: Error Messages
+  header: Error Messages
+  items:
+  - Say what went wrong, in text
+  - Say how to fix it
+  - Connect the message to its field
+  - Keep what the user already typed
+- type: list
+  title: Code Examples
+  header: Code Examples
+  items:
+  - 'Example 1: Label and input'
+  - 'Example 2: Group of radio buttons'
+  - 'Example 3: Field with an error'
+- type: list
+  title: Form Checklist
+  header: Checklist
+  items:
+  - Every field has a connected, visible label
+  - Related fields are grouped with fieldset and legend
+  - Required fields are marked in text and in code
+  - Errors say what is wrong and how to fix it
+  - Errors are connected to their fields
 - type: list
   title: Recap
-  header: Forms & Error Messages Review
+  header: Recap
   items:
-  - Every field needs a programmatically associated label
-  - Instructions and required-field indicators belong near the field
-  - Error messages must be specific, linked, and announced immediately
-  - Focus must move to the first error on a failed submission
-  - Fieldset and legend group related fields for assistive tech
+  - Label every field
+  - Group related fields
+  - Mark required fields clearly
+  - Write error messages that explain the problem and the fix
 - type: list
   title: Key Takeaways
-  header: Forms & Error Messages
+  header: Key Takeaways
   items:
-  - Placeholders are not labels
-  - Specific error messages reduce user frustration and support requests
-  - Predictable focus behavior is as important as the error text itself
-  - 'Up next: Keyboard Testing'
+  - With no label, a screen reader user has to guess
+  - Placeholder text is not a label
+  - A clear error message is a second chance, not a dead end
 - type: resources
   title: Resources
   header: Where to Learn More
-  url: https://mnit-dot-a11y.github.io/how-to-test/form/
+  url: https://mnit-dot-a11y.github.io/components/form.html
 ---
 
-Forms are where users enter information and complete critical tasks, and where missing labels, unclear instructions, or vague errors leave them stuck. This lesson shows how to build forms that stay usable for keyboard and screen reader users from the first field to the final submit.
+Forms are how people apply, register, and report. A sighted user sees a label next to a box. A person using a screen reader hears only what the code provides, so a field with no label is a mystery.
 
-It covers programmatic label association with `for` and `id`, why placeholders are not labels, how to indicate required fields both visually and programmatically, and how to write error messages that identify the field, describe the problem, and say what to do. Focus management during errors and grouping related fields with `fieldset` and `legend` round out the pattern.
+This lesson is written for staff who are new to accessibility. It covers labels and instructions, grouping related fields, required fields and input help, and error messages. It supports WCAG (Web Content Accessibility Guidelines) 3.3.1 Error Identification and 3.3.2 Labels or Instructions. It ends with three code examples and a short checklist.

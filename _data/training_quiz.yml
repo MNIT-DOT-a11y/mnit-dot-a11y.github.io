@@ -31,111 +31,111 @@ accessibility-foundations:
 html-accessibility-fundamentals:
   title: HTML Accessibility Fundamentals
   questions:
-  - q: Why does semantic HTML matter so much for accessibility?
+  - q: What does semantic HTML mean?
     options:
-    - It makes pages load faster
-    - Assistive technologies depend on HTML structure to understand what a page contains and what is interactive
-    - It is required for CSS to work
-    - It replaces the need for testing
+    - Using the element that describes what the content is
+    - Using as many div elements as possible
+    - Writing HTML without any CSS
+    - Adding ARIA to every element
+    answer: 0
+    explain: Semantic elements such as header, nav, main, and button tell assistive technology what the content is.
+  - q: How many h1 headings should a page have?
+    options:
+    - None
+    - One, for the page title
+    - One for every section
+    - As many as you like
     answer: 1
-    explain: Screen readers, magnifiers, and voice control all rely on HTML structure. When it's misused, they lose the meaning they need.
-  - q: Which element should you use for an action like 'Save' or 'Submit'?
+    explain: Use one h1 for the page title, then h2 to h6 in order without skipping levels.
+  - q: What should a decorative image have?
     options:
-    - <div> with a click handler
-    - <span> styled like a button
-    - <button>
-    - <a> without an href
+    - A long description
+    - No alt attribute at all
+    - An empty alt attribute
+    - The file name as its alt text
     answer: 2
-    explain: <button> gives you keyboard support and the correct role for free; <a> is for navigation.
-  - q: How many <h1> elements should a page have, and how should heading levels flow?
-    options:
-    - Several <h1>s; levels can skip freely
-    - One <h1>; follow a logical order without skipping levels
-    - None, use bold text instead
-    - One <h1> per section; levels don't matter
-    answer: 1
-    explain: Use one <h1> per page and a logical heading outline, because headings are navigation shortcuts for screen reader users.
+    explain: An empty alt tells a screen reader to skip the image.
 aria-fundamentals:
   title: ARIA Fundamentals
   questions:
   - q: What is the first rule of ARIA?
     options:
-    - Add ARIA to every custom component
-    - Use native HTML first; use ARIA only when necessary
-    - ARIA replaces the need for semantic HTML
-    - Always add role='button' to clickable elements
+    - Add ARIA to every element
+    - If a native HTML element does the job, use it
+    - Use ARIA instead of HTML
+    - Use ARIA only on images
     answer: 1
-    explain: Native HTML gives you roles, states, and keyboard behavior for free. ARIA fills gaps. It doesn't replace semantics.
-  - q: Which of these does ARIA do?
+    explain: Native elements have meaning and keyboard support built in.
+  - q: What does ARIA change?
     options:
-    - Makes an element keyboard-interactive
-    - Fixes broken HTML
-    - Provides information about roles, states, and relationships to assistive tech
-    - Adds visual focus styles
+    - How a control works with the keyboard
+    - The colors on the page
+    - What assistive technology announces
+    - The speed of the page
     answer: 2
-    explain: ARIA only provides information. It never adds behavior. A div with role='button' still needs keyboard handling.
-  - q: Which attribute describes whether an accordion section is open or closed?
+    explain: ARIA describes content. It does not add keyboard behavior.
+  - q: Which attribute gives a control a name directly?
     options:
     - aria-label
+    - aria-live
     - aria-expanded
-    - aria-describedby
-    - role='tablist'
-    answer: 1
-    explain: aria-expanded is a state attribute; aria-label and aria-describedby are properties, and role='tablist' is a role.
+    - aria-hidden
+    answer: 0
+    explain: aria-label provides the accessible name when there is no visible text.
 forms-and-error-messages:
   title: Forms & Error Messages
   questions:
-  - q: How should a label be associated with its input?
+  - q: Is placeholder text a label?
     options:
-    - Place the label text next to the input visually
-    - Use the placeholder attribute
-    - Use <label for='id'> matching the input's id
-    - Wrap the input in a <div> with a title
+    - Yes, always
+    - Yes, if it is short
+    - No, a field still needs a real label
+    - Only on mobile
     answer: 2
-    explain: Programmatic association with for/id lets screen readers announce 'Email address, edit text' instead of leaving users guessing.
-  - q: Why are placeholder-only labels a problem?
+    explain: Placeholder text disappears when the user types and is not a reliable name for the field.
+  - q: Which elements group a set of radio buttons and name the group?
     options:
-    - They use too much space
-    - They disappear when users type and aren't announced consistently
-    - They are not supported in Chrome
-    - They can't be styled
+    - div and span
+    - fieldset and legend
+    - table and caption
+    - section and h2
     answer: 1
-    explain: Placeholders vanish on input and are inconsistently exposed to assistive tech. They are not labels.
-  - q: Which combination makes an error message accessible?
+    explain: The legend is read along with each choice in the fieldset.
+  - q: What should a good error message do?
     options:
-    - A red border only
-    - aria-describedby linking the field to the message, and role='alert' so it's announced
-    - A tooltip that appears on hover
-    - Changing the label color to red
-    answer: 1
-    explain: Errors must be linked to the field and announced immediately, and never rely on color alone.
+    - Turn the field red and nothing else
+    - Clear everything the user typed
+    - Say what went wrong and how to fix it
+    - Appear only in a pop-up
+    answer: 2
+    explain: Errors should be in text, explain the fix, and be connected to their field.
 keyboard-testing:
   title: Keyboard Testing
   questions:
-  - q: Which key combination moves focus backward through interactive elements?
+  - q: Which key moves focus forward through a page?
     options:
+    - Enter
+    - Tab
     - Escape
-    - Shift + Tab
-    - Ctrl + Tab
-    - Backspace
+    - Space
     answer: 1
-    explain: Tab moves forward, Shift + Tab moves backward. Arrow keys navigate within components like menus and radio groups.
-  - q: What does the training say if you can't see where keyboard focus is?
+    explain: Tab moves forward and Shift + Tab moves backward.
+  - q: What is a keyboard trap?
     options:
-    - It's fine as long as the mouse works
-    - The component is not accessible
-    - Add a tooltip
-    - It only matters for screen reader users
+    - A shortcut that saves time
+    - A place where focus gets stuck and cannot leave
+    - A hidden menu
+    - A type of form error
     answer: 1
-    explain: Focus Visible (2.4.7) requires a clear, high-contrast focus indicator at all times.
-  - q: How do you test for a keyboard trap?
+    explain: WCAG 2.1.2 No Keyboard Trap requires that focus can always move away.
+  - q: What must you always be able to see while testing?
     options:
-    - Click every element with the mouse
-    - Tab into the component, then try Tab, Shift+Tab, and Escape to leave it
-    - Run an automated scan only
-    - Check the component's CSS
-    answer: 1
-    explain: If none of Tab, Shift+Tab, or Escape lets you leave, the component contains a trap, which is a serious failure.
+    - The mouse pointer
+    - The page footer
+    - Where focus is
+    - The browser history
+    answer: 2
+    explain: WCAG 2.4.7 Focus Visible requires a visible focus indicator.
 color-alone-and-contrast:
   title: Color Alone & Color Contrast
   questions:
@@ -433,3 +433,111 @@ accessibility-in-code-review:
     - Nothing is missing
     answer: 1
     explain: Mouse events only work for mouse users. Focus and blur do the same job for the keyboard.
+accessibility-in-github-workflows:
+  title: Accessibility in GitHub Workflows
+  questions:
+  - q: What is GitHub Actions?
+    options:
+    - A screen reader
+    - The CI/CD tool built into GitHub
+    - A color contrast checker
+    - A code editor
+    answer: 1
+    explain: GitHub Actions runs tasks, such as tests, every time the code changes.
+  - q: Where does a workflow file live?
+    options:
+    - In the .github/workflows folder
+    - In the assets folder
+    - On the developer's desktop
+    - In the browser
+    answer: 0
+    explain: Workflow files are YAML files in the .github/workflows folder of the repository.
+  - q: What does a red X on a workflow run mean?
+    options:
+    - The tests passed
+    - The workflow was skipped
+    - A test failed, so do not merge yet
+    - The report was saved
+    answer: 2
+    explain: A failed check is a signal that the change should not be merged yet.
+developer-accessibility-checklist:
+  title: Developer Accessibility Checklist
+  questions:
+  - q: Why use an accessibility checklist?
+    options:
+    - So every developer checks the same things every time
+    - To replace QA
+    - To avoid testing
+    - To make the build slower
+    answer: 0
+    explain: A checklist makes accessibility part of the Definition of Done.
+  - q: What is the minimum contrast ratio for normal text?
+    options:
+    - 2 to 1
+    - 3 to 1
+    - 4.5 to 1
+    - 10 to 1
+    answer: 2
+    explain: Normal text needs a contrast ratio of at least 4.5 to 1 against its background.
+  - q: Do automated tools find every accessibility problem?
+    options:
+    - 'Yes'
+    - No, they find only part of the problems
+    - Only on forms
+    - Only in Java
+    answer: 1
+    explain: Automated tools are the start. Keyboard, visual, and screen reader checks are still needed.
+accessible-tables-and-data-grids:
+  title: Accessible Tables & Data Grids
+  questions:
+  - q: Which element is a header cell?
+    options:
+    - td
+    - th
+    - tr
+    - caption
+    answer: 1
+    explain: th marks a header cell and td marks a data cell.
+  - q: What does the scope attribute do?
+    options:
+    - Sets the width of a column
+    - Says whether a header is for a column or a row
+    - Sorts the table
+    - Hides the table
+    answer: 1
+    explain: scope="col" marks a column header and scope="row" marks a row header.
+  - q: What should tables be used for?
+    options:
+    - Page layout
+    - Data
+    - Navigation menus
+    - Images
+    answer: 1
+    explain: Use tables for data, not to lay out a page.
+accessible-charts-and-data-visualization:
+  title: Accessible Charts & Data Visualization
+  questions:
+  - q: What should the text alternative for a chart say?
+    options:
+    - Only the word chart
+    - The type of chart, what it shows, and the main point
+    - The file name
+    - Nothing
+    answer: 1
+    explain: A short alternative gives the type of chart, what it measures, and the main point.
+  - q: Why is color alone not enough to tell data apart?
+    options:
+    - Color makes charts slow
+    - Some people cannot tell the colors apart
+    - Color is not allowed in charts
+    - Printers cannot print color
+    answer: 1
+    explain: WCAG 1.4.1 Use of Color requires another signal, such as labels, patterns, or shapes.
+  - q: What is the most reliable alternative to a chart?
+    options:
+    - A bigger chart
+    - A data table with the same numbers
+    - An animation
+    - A tooltip
+    answer: 1
+    explain: A table works with screen readers, zoom, and print.

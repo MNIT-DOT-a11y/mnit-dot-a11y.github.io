@@ -2,24 +2,31 @@
 layout: training-lesson
 title: ARIA Fundamentals
 seoTitle: ARIA Fundamentals - Accessibility training
-description: What ARIA is (and isn't), when to use it, common patterns, and why every ARIA pattern has to be tested.
+description: What ARIA is, the first rule of ARIA, roles, states, and properties, accessible names, and live regions.
 permalink: /training/aria-fundamentals/
 slug: aria-fundamentals
 section: foundations
 section_title: Accessibility Foundations
 lesson_number: 3
-lesson_total: 16
+lesson_total: 20
+video_embed: https://mn365.sharepoint.com/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/_layouts/15/embed.aspx?UniqueId=823bba17-ef7b-402a-90d9-d58b0659c521&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create
+video_link: https://mn365.sharepoint.com/:v:/r/sites/MNIT_DOTAccessibility-MNITDOTAccessibilityCoach/Shared%20Documents/Accessibility%20Microtrainings/Recordings/Developer%20Trainings/ARIA-Fundamentals-lesson-video.mp4?d=w823bba17ef7b402a90d9d58b0659c521&csf=1&web=1
+video_duration: 5 minutes
 deck: ARIA Fundamentals.pptx
 prev_slug: html-accessibility-fundamentals
 prev_title: HTML Accessibility Fundamentals
 next_slug: forms-and-error-messages
 next_title: Forms & Error Messages
+resources:
+- title: UI Components
+  url: /components/intro.html
 objectives:
-- 'Distinguish roles, states, and properties and when each applies'
-- 'Decide when ARIA is necessary and when native HTML already does the job'
-- 'Apply common patterns for buttons, accordions, tabs, and error messages'
-- 'Map ARIA usage to WCAG criteria like Name, Role, Value (4.1.2)'
-- 'Verify ARIA with NVDA, Axe DevTools, and keyboard testing'
+- Explain what ARIA is and what it does not do
+- Apply the first rule of ARIA by using native HTML first
+- Describe roles, states, and properties
+- Give every control an accessible name
+- Use a live region to announce an update
+- Check a page against the ARIA checklist
 slides:
 - type: title
   title: ARIA Fundamentals
@@ -30,117 +37,92 @@ slides:
   title: Agenda
   header: ARIA Fundamentals
   items:
-  - What ARIA is, and what it isn't
-  - Why we need ARIA
+  - What ARIA is
+  - The first rule of ARIA
   - Roles, states, and properties
-  - When to use ARIA (and when not to)
-  - Common ARIA patterns
-  - Why ARIA requires testing
-- type: definitions
-  title: Three Categories of ARIA
+  - Accessible names
+  - Live regions
+  - Three code examples
+  - ARIA checklist
+- type: list
+  title: What Is ARIA?
+  header: What Is ARIA?
   items:
-  - term: Roles
-    desc: Tell assistive technologies what an element represents (role="dialog").
-  - term: States
-    desc: Describe the current condition of an element (aria-expanded="true").
-  - term: Properties
-    desc: Provide additional semantic information (aria-label, aria-describedby).
-- type: body
-  title: What ARIA Is and Isn't
-  groups:
-  - header: ARIA Gives Assistive Tech Extra Information
-    items:
-    - What an element represents, what state it's in, how it behaves, how it relates to other elements
-  - header: What ARIA Does Not Do
-    items:
-    - Does not make an element interactive
-    - Does not fix broken HTML
-    - Does not replace semantic elements
-    - Only provides information, not functionality
-- type: body
+  - 'ARIA: Accessible Rich Internet Applications'
+  - A set of attributes that you add to HTML
+  - It describes content to assistive technology
+  - It changes what is announced, not how things work
+- type: list
   title: The First Rule of ARIA
-  groups:
-  - header: Native HTML First
-    items:
-    - Use native HTML whenever possible
-    - Use ARIA only when necessary
-- type: body
-  title: Why Use ARIA?
-  groups:
-  - header: Custom Components Need Extra Semantics
-    items:
-    - Custom dropdowns, modals, tabs, sliders, accordions, menus, tooltips
-    - Built with <div> and <span>, they look and behave like native controls
-    - But assistive tech can't understand them without additional information
-- type: body
-  title: When to Use ARIA
-  groups:
-  - header: Use ARIA When…
-    items:
-    - Building a custom component with no semantic HTML equivalent
-    - You need to expose dynamic state changes
-    - You need to associate labels or descriptions programmatically
-    - You need to define relationships between elements
-  - header: Don't Use ARIA When…
-    items:
-    - A semantic HTML element already exists
-    - You're trying to fix broken HTML
-    - You're making a non-interactive element interactive without testing
-- type: body
-  title: ARIA and WCAG
-  groups:
-  - header: Supports Several Success Criteria
-    items:
-    - 1.3.1 Info and Relationships
-    - 2.4.3 Focus Order
-    - 2.4.6 Headings and Labels
-    - 4.1.2 Name, Role, Value: exposing name, role, and state to assistive tech
-- type: body
-  title: Common ARIA Patterns
-  groups:
-  - header: Buttons and Accordions
-    items:
-    - <div role="button" tabindex="0">, only when a <button> isn't possible
-    - aria-expanded + aria-controls for accordions
-  - header: Tabs and Error Messages
-    items:
-    - role="tablist" and aria-selected for tabs
-    - aria-describedby linking an input to its error message
-- type: body
-  title: ARIA Requires Testing
-  groups:
-  - header: Not Set-and-Forget
-    items:
-    - Test with keyboard navigation
-    - Test with NVDA or another screen reader
-    - Test with Axe DevTools
-    - Test with focus management tools
-  - header: The Risk
-    items:
-    - ARIA added but not tested can create more barriers than it solves
+  header: The First Rule of ARIA
+  items:
+  - If a native HTML element does the job, use it
+  - Native elements have meaning and keyboard support built in
+  - ARIA does not add keyboard behavior
+  - No ARIA is better than bad ARIA
+- type: list
+  title: Roles, States, and Properties
+  header: Roles, States, and Properties
+  items:
+  - 'Role: what something is, such as dialog or tab'
+  - 'State: its condition right now, such as aria-expanded'
+  - 'Property: extra information, such as aria-controls'
+  - Your code must update states when things change
+- type: list
+  title: Accessible Names
+  header: Accessible Names
+  items:
+  - Every control needs a name
+  - Visible text is the best name
+  - aria-label gives a name directly
+  - aria-labelledby points to text already on the page
+  - aria-describedby adds extra detail
+- type: list
+  title: Live Regions
+  header: Live Regions
+  items:
+  - An area a screen reader watches for changes
+  - aria-live polite waits for a pause
+  - aria-live assertive interrupts
+  - role status and role alert are ready made
+- type: list
+  title: Code Examples
+  header: Code Examples
+  items:
+  - 'Example 1: Naming an icon button'
+  - 'Example 2: Expand and collapse'
+  - 'Example 3: Status message'
+- type: list
+  title: ARIA Checklist
+  header: Checklist
+  items:
+  - A native HTML element is used when one exists
+  - Every control has an accessible name
+  - Roles match what the element does
+  - States are updated when things change
+  - Updates are announced with a live region
 - type: list
   title: Recap
-  header: ARIA Fundamentals Review
+  header: Recap
   items:
-  - What ARIA is, and what it can't do
-  - 'The three categories: roles, states, and properties'
-  - When ARIA is appropriate, and when it isn't
-  - Common patterns for buttons, accordions, tabs, and error messages
-  - Why every ARIA pattern needs to be tested
+  - ARIA describes content to assistive technology
+  - Use native HTML first
+  - Give every control a name
+  - Keep states up to date
+  - Use live regions for updates
 - type: list
   title: Key Takeaways
-  header: ARIA Fundamentals
+  header: Key Takeaways
   items:
-  - Use native HTML first, because ARIA only fills the gaps
-  - Incorrect ARIA is worse than no ARIA at all
-  - Every ARIA pattern must be verified with a screen reader
-  - 'Up next: Forms & Error Messages'
+  - ARIA is a supplement to HTML, not a replacement
+  - It changes what is announced, not how things work
+  - Wrong ARIA is worse than no ARIA
 - type: resources
   title: Resources
   header: Where to Learn More
-  url: https://mnit-dot-a11y.github.io/how-to-test/aria/
+  url: https://mnit-dot-a11y.github.io/components/intro.html
 ---
 
-ARIA gives assistive technologies extra information about custom components: what an element represents, what state it is in, and how it relates to other elements. What ARIA does *not* do is just as important: it never makes something keyboard-operable, never fixes broken HTML, and never replaces a native element.
+ARIA stands for Accessible Rich Internet Applications. It is a set of attributes that you add to HTML to describe content to assistive technology, such as a screen reader. ARIA changes what is announced. It does not change how anything works.
 
-The lesson covers the three categories of ARIA (roles, states, and properties), the first rule of ARIA (native HTML first), and the situations where ARIA is genuinely needed, such as custom dropdowns, tabs, accordions, and modals. It ends with common patterns and the reason every ARIA addition has to be tested with a keyboard and a screen reader.
+This lesson is written for staff who are new to accessibility. It covers the first rule of ARIA, which is to use a native HTML element whenever one exists. It then explains roles, states, and properties, accessible names, and live regions. It ends with three code examples and a short checklist.
